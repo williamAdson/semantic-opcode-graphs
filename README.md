@@ -1,8 +1,8 @@
-# Sementatic Opcode Control Flow Graphs (SemoCFGs)
+# SemoCFGs
 
 ## Description
 
-**SemoCFGs (Semantic Opcode Control Flow Graphs)** are semantically enhanced graph representations of control flow and computation derived from opcode sequence execution in Ethereum Virtual Machine (EVM) based smart contracts.
+Semantic Opcode Control Flow Graphs **(SemoCFGs)** are semantically enhanced graph representations of control flow and computation derived from opcode sequence execution in Ethereum Virtual Machine (EVM).
 
 Unlike traditional Control Flow Graphs (CFGs) that only model execution flow, SemoCFGs integrate:
 
@@ -13,21 +13,14 @@ Unlike traditional Control Flow Graphs (CFGs) that only model execution flow, Se
 - Basic block structure
 - Sequential opcode representations
 
-This representation is specifically designed for deep learning architectures such as:
-
-- EVM Opcode Graph Analasis
-- EVM Opcode Visualizations
-- Graph Attention Networks (GATs)
-- Graph Neural Networts (GNNs)
-
-SemoCFGs are generated from EVM opcode sequences and preserve both syntactic and semantic execution behavior.
-
 ---
 
 ## Structure
 
+SemoCFG presents an execution semantic representation of opcodes as CFGs. This structure is shown below:
+
 ```json
-semoCFG = {
+{
   "nodes": [
     {
       "id": 0,
@@ -75,6 +68,8 @@ semoCFG = {
 ---
 
 ## Components
+
+The components of **SemoCFGs** captures the execution order, state interactions, control flow divergence, external interactions and dependency propagation of the target smart contract.
 
 ### 1. Nodes
 
@@ -128,7 +123,6 @@ The above execution chain can be linked using:
 - `CALL_EFFECT`
 
 This is particularly important for modeling:
-- reentrancy vulnerabilities
 - state dependency propagation
 - external interaction effects
 
@@ -146,8 +140,6 @@ The `blocks` field groups opcode nodes into basic blocks.
 ```
 
 This enables:
-- hierarchical graph learning
-- block-level pooling
 - structural execution analysis
 
 ---
@@ -159,16 +151,11 @@ The `sequence` field contains opcode IDs encoded as integers.
 ```json
 "sequence": [0, 0, 8, 9, 14, 15]
 ```
-
-This representation is designed for:
-- Transformer encoders
-- sequence modeling
-
 ---
 
 ### 5. Meta Information
 
-The `meta` field stores additional graph-level details.
+The `meta` field stores additional control flow details.
 
 ```json
 "meta": {
@@ -178,64 +165,34 @@ The `meta` field stores additional graph-level details.
 }
 ```
 
-Additional graph details can also be included depending on implementation.
-
 ---
 
 ## Design
 
-SemoCFGs are designed to support graph models combining:
-- graph learning
-- semantic reasoning
-- sequence modeling
+SemoCFGs are designed to address the following limitations of EVM opcodes, ASTs and CFG representations.
 
----
-
-SemoCFGs were designed to address the following limitations of pure or disassembled opcodes and direct CFG representations.
-
-### Pure/Disassembled Opcode Sequences
-
-#### Pure EVM Opcodes
+### 1. EVM Opcodes
 Limitations:
 - weak semantic modeling
-
-#### Disassembled EVM Opcodes
-Limitations:
 - poor structural execution context
 - poor control-flow representation
 
-#### Direct CFG Representations
+### 2. CFG or AST Representations
 Limitations:
 - ambiguous data-flow semantics
 - weak opcode-level modeling
 - insufficient external call reasoning
 
-## Advantages
-
-| Capability | Supported |
-|---|---|
-| Opcode semantics | ✓ |
-| Control flow | ✓ |
-| Data dependencies | ✓ |
-| External call effects | ✓ |
-| Basic block hierarchy | ✓ |
-| Sequence learning | ✓ |
-| Graph learning | ✓ |
-| Open-set modeling | ✓ |
-
 ---
 
 ## Usage
 
-### Workflow
+**SemoCFGs** can be created and used by following the guides below:
 
-1. Install
-Use
-```linux
-pip install -r requirements.txt
-```
+### 1. Script
 
-2. Create SemoCFG
+Install
+
 Use
 ```python
 from semoCFG import build_semocfg
@@ -246,61 +203,48 @@ print(graph["nodes"])
 print(graph["edges"])
 ```
 
-### Input
-
-SemoCFGs are generated from:
-- EVM bytecode
-- disassembled opcode streams
-- smart contract binaries
+### 2. CLI
 
 1. Convert bytecode to disassembled opcode
 Use
-```linux
+```text
 python disassemble_evm_opcode.py ../projects/orion.evm -o orion.txt
 ```
 
 2. Create semantic graph of the opcode
 Use
-```linux
+```text
 python create_semo_graph.py --txt opcodes/orion.txt --output opcodes/orion_semograph.json --f json
 ```
 
 3. Read semantic opcode graph 
 Use
-```linux
+```text
 python read_semo_graph.py --json opcode/orion_semograph.json --name orion_semograph --format png --sample-edges --no-cycles
 ```
 
 4. Analyze semantic opcode graph
 Use
-```linux
+```text
 python analyze_semo_graph.py --json opcodes/orion_semograph.json
 ```
 
 ---
-### Limitations
 
-Although SemoCFGs improve semantic representation, several limitations remain.
+## Limitations
 
-#### 1. Dynamic EVM Behavior
+Although SemoCFGs improve semantic representation they are a few limitations that remain.
+
+### 1. Dynamic EVM Behavior
 
 Some runtime behaviors cannot be fully recovered statically:
 - dynamic jump resolution
 - runtime storage interactions
 - delegate call context
 
-#### 2. Data Dependency Approximation
-
-`DATA_DEP` edges are statically inferred and may not capture all runtime dependencies.
-
-
-#### 3. Scalability
-
-Large contracts may generate:
-- dense graphs
-- large edge counts
-- expensive graph attention computations
-
+### 2. Data Dependency Approximation
+`DATA_DEP`: 
+- edges are statically inferred and may not capture all runtime dependencies.
 
 ---
 
