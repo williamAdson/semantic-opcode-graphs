@@ -263,7 +263,7 @@ SemoCFGs were designed alongside datasets such as:
 If you use SemoCFGs in your research, please cite:
 
 ```bibtex
-@misc{smartmaldb25,
+@misc{semoCFG,
   author = {B. William},
   title = {SemoCFGs},
   publisher = {Github},
