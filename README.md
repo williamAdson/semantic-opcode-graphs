@@ -14,6 +14,7 @@ Unlike traditional Control Flow Graphs (CFGs) that only model execution flow, Se
 - Sequential opcode representations
 
 ---
+![plot](./library/figures/owasp_semograph.png)
 
 ## Structure
 
@@ -167,7 +168,7 @@ The `meta` field stores additional control flow details.
 
 ---
 
-## Design
+## Motivation
 
 SemoCFGs are designed to address the following limitations of EVM opcodes, ASTs and CFG representations.
 
@@ -192,10 +193,13 @@ Limitations:
 ### 1. Script
 
 Install
+```text
+cd library
+```
 
 Use
 ```python
-from semoCFG import build_semocfg
+from semoCFG import build_cfg
 
 graph = build_cfg(bytecode)
 
@@ -205,29 +209,31 @@ print(graph["edges"])
 
 ### 2. CLI
 
-1. Convert bytecode to disassembled opcode
+Convert bytecode to opcode
 Use
 ```text
 python disassemble_evm_opcode.py ../projects/orion.evm -o orion.txt
 ```
 
-2. Create semantic graph of the opcode
+Create SemoCFG from opcode
 Use
 ```text
 python create_semo_graph.py --txt opcodes/orion.txt --output opcodes/orion_semograph.json --f json
 ```
 
-3. Read semantic opcode graph 
+Read SemoCFG 
 Use
 ```text
-python read_semo_graph.py --json opcode/orion_semograph.json --name orion_semograph --format png --sample-edges --no-cycles
+python read_semo_graph.py --json opcodes/orion_semograph.json --name orion_semograph --format png --sample-edges --no-cycles
 ```
 
-4. Analyze semantic opcode graph
+Analyze SemoCFG
 Use
 ```text
 python analyze_semo_graph.py --json opcodes/orion_semograph.json
 ```
+
+**NOTE:** The conversion of bytecode to opcode sequences is done through a disassembler.
 
 ---
 
@@ -238,9 +244,7 @@ Although SemoCFGs improve semantic representation they are a few limitations tha
 ### 1. Dynamic EVM Behavior
 
 Some runtime behaviors cannot be fully recovered statically:
-- dynamic jump resolution
-- runtime storage interactions
-- delegate call context
+- dynamic jump resolution, runtime storage interactions and delegate call context.
 
 ### 2. Data Dependency Approximation
 `DATA_DEP`: 
@@ -252,8 +256,7 @@ Some runtime behaviors cannot be fully recovered statically:
 
 SemoCFGs were designed alongside datasets such as:
 
-- SmartMalDB
-- opcode-level Ethereum datasets
+- EVM vulnerability datasets [SmartMalDB](https://huggingface.co/datasets/Adson59/smartmaldb)
 - EVM vulnerability corpora
 
 ---
